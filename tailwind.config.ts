@@ -8,6 +8,14 @@ const config: Config = {
     './hooks/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    screens: {
+      xs: '360px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1440px',
+    },
     extend: {
       colors: {
         primary: {
@@ -40,6 +48,10 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-plus-jakarta)', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'fluid-h1': ['clamp(2.25rem, 8vw, 4.5rem)', { lineHeight: '1.05', letterSpacing: '-0.025em' }],
+        'fluid-h2': ['clamp(1.5rem, 5vw, 2.5rem)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
       },
       boxShadow: {
         soft: '0 4px 20px rgba(31, 138, 62, 0.08)',

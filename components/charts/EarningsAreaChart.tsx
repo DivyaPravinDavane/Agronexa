@@ -44,7 +44,7 @@ export default function EarningsAreaChart({
   data: EarningsChartPoint[];
 }) {
   return (
-    <div className="w-full h-[240px]">
+    <div className="w-full h-[200px] sm:h-[240px]">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           data={data}

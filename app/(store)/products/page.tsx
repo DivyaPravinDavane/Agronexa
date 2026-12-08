@@ -298,29 +298,28 @@ function ProductsContent() {
 
           {/* Catalog Column */}
           <div className="lg:col-span-9 space-y-4">
-            {/* Top Bar: Result Count + Sort + View Toggle + Mobile Filter */}
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-border px-4 py-3 shadow-soft">
-              <div className="flex items-center gap-2.5">
+            {/* Top Bar: Sticky on mobile with Filter + Sort + View Toggle */}
+            <div className="sticky top-14 md:static z-20 flex flex-wrap items-center justify-between gap-2.5 bg-white/95 backdrop-blur-md rounded-2xl border border-border px-3.5 py-2.5 shadow-soft">
+              <div className="flex items-center gap-2">
                 <Button
                   variant="soft"
                   size="sm"
                   onClick={() => setMobileFilterOpen(true)}
                   leftIcon={<SlidersHorizontal className="w-4 h-4" />}
-                  className="lg:hidden"
+                  className="lg:hidden min-h-[44px]"
                 >
                   Filters
                 </Button>
-                <p className="text-sm text-ink-600">
-                  Showing{' '}
+                <p className="text-xs sm:text-sm text-ink-600">
                   <span className="font-bold text-ink-900">
                     {filtered.length}
                   </span>{' '}
-                  products
+                  items
                 </p>
               </div>
 
-              <div className="flex items-center gap-2.5 ml-auto">
-                <div className="w-44">
+              <div className="flex items-center gap-2 ml-auto">
+                <div className="w-40 sm:w-44">
                   <Select
                     aria-label="Sort products"
                     value={sort}
@@ -334,10 +333,10 @@ function ProductsContent() {
                       )
                     }
                     options={[
-                      { label: 'Sort: Popular', value: 'popular' },
-                      { label: 'Price: Low to High', value: 'price-asc' },
-                      { label: 'Price: High to Low', value: 'price-desc' },
-                      { label: 'Newest First', value: 'newest' },
+                      { label: 'Popular', value: 'popular' },
+                      { label: 'Price: Low–High', value: 'price-asc' },
+                      { label: 'Price: High–Low', value: 'price-desc' },
+                      { label: 'Newest', value: 'newest' },
                     ]}
                   />
                 </div>
@@ -347,7 +346,7 @@ function ProductsContent() {
                     aria-label="Grid view"
                     onClick={() => setViewMode('grid')}
                     className={cn(
-                      'p-1.5 rounded-lg transition-colors',
+                      'p-2 rounded-lg transition-colors',
                       viewMode === 'grid'
                         ? 'bg-white text-primary-700 shadow-sm'
                         : 'text-ink-400 hover:text-ink-900'
@@ -360,7 +359,7 @@ function ProductsContent() {
                     aria-label="List view"
                     onClick={() => setViewMode('list')}
                     className={cn(
-                      'p-1.5 rounded-lg transition-colors',
+                      'p-2 rounded-lg transition-colors',
                       viewMode === 'list'
                         ? 'bg-white text-primary-700 shadow-sm'
                         : 'text-ink-400 hover:text-ink-900'
@@ -372,17 +371,17 @@ function ProductsContent() {
               </div>
             </div>
 
-            {/* Product Grid / List */}
+            {/* Product Grid (2-col on mobile!) / List */}
             {isError ? (
               <ErrorState
                 message={(error as Error)?.message}
                 onRetry={() => refetch()}
               />
             ) : isLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
                 {[...Array(6)].map((_, i) => (
-                  <Card key={i} padding="sm" className="space-y-3">
-                    <Skeleton className="h-44 rounded-xl" />
+                  <Card key={i} padding="sm" className="space-y-2.5">
+                    <Skeleton className="aspect-square rounded-xl" />
                     <Skeleton className="h-4 w-3/4" />
                     <Skeleton className="h-4 w-1/2" />
                     <Skeleton className="h-10 rounded-xl" />
@@ -402,7 +401,7 @@ function ProductsContent() {
                   layout
                   className={cn(
                     viewMode === 'grid'
-                      ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5'
+                      ? 'grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5'
                       : 'space-y-4'
                   )}
                 >
@@ -427,18 +426,32 @@ function ProductsContent() {
         </div>
       </div>
 
-      {/* Mobile Filter BottomSheet */}
+      {/* Mobile Filter BottomSheet with Sticky Apply/Clear Footer */}
       <BottomSheet
         open={mobileFilterOpen}
         onClose={() => setMobileFilterOpen(false)}
         title="Filter Products"
+        footer={
+          <div className="grid grid-cols-2 gap-2.5">
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-12"
+              onClick={resetFilters}
+            >
+              Clear All
+            </Button>
+            <Button
+              size="lg"
+              className="h-12"
+              onClick={() => setMobileFilterOpen(false)}
+            >
+              Apply ({filtered.length})
+            </Button>
+          </div>
+        }
       >
         {renderFilterControls()}
-        <div className="pt-5">
-          <Button fullWidth onClick={() => setMobileFilterOpen(false)}>
-            Show {filtered.length} Products
-          </Button>
-        </div>
       </BottomSheet>
 
       <ShareEarnSheet

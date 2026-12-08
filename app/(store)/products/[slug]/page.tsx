@@ -138,7 +138,7 @@ export default function ProductDetailPage() {
 
   return (
     <PageTransition>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 pb-24 md:pb-8 space-y-8">
         <Breadcrumbs
           items={[
             { label: 'Home', href: '/' },
@@ -150,19 +150,63 @@ export default function ProductDetailPage() {
           ]}
         />
 
-        {/* MAIN PRODUCT CARD (matches screenshot layout) */}
-        <Card padding="lg" className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Gallery */}
-          <div className="lg:col-span-6 space-y-3.5">
+        {/* MAIN PRODUCT CARD */}
+        <Card padding="md" className="sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+          {/* Left Gallery: Swipeable Carousel on Mobile + Thumbnails */}
+          <div className="lg:col-span-6 space-y-3">
+            {/* Mobile Swipeable Carousel */}
+            <div className="sm:hidden">
+              <div
+                onScroll={(e) => {
+                  const el = e.currentTarget;
+                  const idx = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+                  setSelectedImageIdx(Math.min(product.images.length - 1, Math.max(0, idx)));
+                }}
+                className="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory rounded-2xl border border-border bg-canvas"
+              >
+                {product.images.slice(0, 3).map((img, idx) => (
+                  <div
+                    key={`${img}-m-${idx}`}
+                    onClick={() => setLightboxOpen(true)}
+                    className="snap-center shrink-0 w-full relative aspect-square"
+                  >
+                    <Image
+                      src={img}
+                      alt={`${product.name} view ${idx + 1}`}
+                      fill
+                      priority={idx === 0}
+                      sizes="100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="flex justify-center gap-1.5 mt-2.5">
+                {product.images.slice(0, 3).map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={cn(
+                      'h-1.5 rounded-full transition-all',
+                      selectedImageIdx === idx
+                        ? 'w-6 bg-primary-700'
+                        : 'w-1.5 bg-primary-200'
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Tablet/Desktop Zoomable Hero Image */}
             <div
               onClick={() => setLightboxOpen(true)}
-              className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-canvas border border-border cursor-zoom-in"
+              className="hidden sm:block group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-canvas border border-border cursor-zoom-in"
             >
               <Image
                 src={activeImage}
                 alt={product.name}
                 fill
                 priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink-900 shadow-sm">
@@ -171,7 +215,7 @@ export default function ProductDetailPage() {
             </div>
 
             {/* 3 clickable thumbnails */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
               {product.images.slice(0, 3).map((img, idx) => (
                 <button
                   key={`${img}-${idx}`}
@@ -188,6 +232,7 @@ export default function ProductDetailPage() {
                     src={img}
                     alt={`${product.name} thumbnail ${idx + 1}`}
                     fill
+                    sizes="33vw"
                     className="object-cover"
                   />
                 </button>
@@ -396,7 +441,7 @@ export default function ProductDetailPage() {
           )}
         </Card>
 
-        {/* RELATED PRODUCTS */}
+        {/* RELATED PRODUCTS (2-col on mobile) */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-ink-900">
@@ -409,12 +454,46 @@ export default function ProductDetailPage() {
               View All →
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {related.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}
           </div>
         </section>
+      </div>
+
+      {/* Mobile Sticky Action Bar (positioned cleanly above BottomTabBar) */}
+      <div className="md:hidden fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border px-4 py-2.5 shadow-[0_-4px_16px_rgba(17,24,39,0.06)]">
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button
+            variant="outline"
+            size="md"
+            className="h-11"
+            onClick={handleShareEarn}
+            leftIcon={<Share2 className="w-4 h-4" />}
+          >
+            Share &amp; Earn
+          </Button>
+          <Button
+            size="md"
+            className="h-11"
+            disabled={product.stock <= 0}
+            onClick={handleAddToCart}
+            leftIcon={
+              justAdded ? (
+                <Check className="w-4 h-4" />
+              ) : (
+                <ShoppingCart className="w-4 h-4" />
+              )
+            }
+          >
+            {product.stock <= 0
+              ? 'Out of Stock'
+              : justAdded
+              ? 'Added ✓'
+              : 'Add to Cart'}
+          </Button>
+        </div>
       </div>
 
       {/* Lightbox Modal */}

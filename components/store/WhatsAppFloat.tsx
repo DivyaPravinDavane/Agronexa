@@ -11,11 +11,10 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with Agronexa on WhatsApp"
-      whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.94 }}
-      className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EB957] text-white px-4 py-3 shadow-lg font-semibold text-sm"
+      className="fixed bottom-above-nav md:bottom-5 right-4 z-30 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EB957] text-white w-[52px] h-[52px] sm:w-auto sm:px-4 sm:h-12 shadow-soft-lg font-semibold text-sm transition-colors"
     >
-      <MessageCircle className="w-5 h-5 fill-white/15" />
+      <MessageCircle className="w-6 h-6 sm:w-5 sm:h-5 fill-white/15 shrink-0" />
       <span className="hidden sm:inline">WhatsApp Help</span>
     </motion.a>
   );

@@ -20,6 +20,7 @@ export const viewport: Viewport = {
   themeColor: '#1B7A38',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({
@@ -29,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={plusJakarta.variable}>
-      <body className="font-sans antialiased bg-canvas text-ink-900 min-h-screen selection:bg-primary-100 selection:text-primary-900">
+      <body className="font-sans antialiased bg-canvas text-ink-900 min-h-dvh-screen overflow-x-hidden selection:bg-primary-100 selection:text-primary-900">
         <Providers>{children}</Providers>
       </body>
     </html>

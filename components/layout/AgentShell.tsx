@@ -52,7 +52,7 @@ const SIDEBAR_ITEMS = [
 ];
 
 const MOBILE_TABS = [
-  { href: '/agent/dashboard', label: 'Home', icon: Home },
+  { href: '/agent/dashboard', label: 'Dashboard', icon: Home },
   { href: '/agent/network', label: 'Network', icon: Network },
   { href: '/agent/earnings', label: 'Earnings', icon: Wallet },
   { href: '/agent/withdrawals', label: 'Withdraw', icon: ArrowUpRight },
@@ -336,7 +336,7 @@ export function AgentShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 min-w-0 relative pb-24 md:pb-10">
+        <main className="flex-1 min-w-0 relative pb-mobile-nav md:pb-10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
             {children}
           </div>
@@ -344,28 +344,38 @@ export function AgentShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      {/* Mobile Bottom Tab Bar */}
+      {/* Mobile Bottom Tab Bar (Safe Area + layoutId sliding indicator) */}
       <nav
         aria-label="Mobile Agent Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border px-2 py-1.5 flex items-center justify-around"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-border pb-safe shadow-[0_-4px_20px_rgba(17,24,39,0.06)]"
       >
-        {MOBILE_TABS.map((tab) => {
-          const Icon = tab.icon;
-          const active = pathname.startsWith(tab.href);
-          return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className={cn(
-                'flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-colors',
-                active ? 'text-primary-700 bg-primary-50' : 'text-ink-400'
-              )}
-            >
-              <Icon className="w-5 h-5" />
-              <span>{tab.label}</span>
-            </Link>
-          );
-        })}
+        <div className="grid grid-cols-5 h-16 px-1">
+          {MOBILE_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = pathname.startsWith(tab.href);
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] min-w-[44px] rounded-xl text-[11px] transition-colors active:scale-95',
+                  active ? 'text-primary-700 font-bold' : 'text-ink-400 font-medium'
+                )}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="agentBottomTabIndicator"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute top-1 w-10 h-1 rounded-full bg-primary-700"
+                  />
+                )}
+                <Icon className="w-5 h-5" />
+                <span className="leading-none mt-0.5">{tab.label}</span>
+              </Link>
+            );
+          })}
+        </div>
       </nav>
     </div>
   );

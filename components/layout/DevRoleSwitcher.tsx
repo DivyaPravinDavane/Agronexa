@@ -47,7 +47,7 @@ export function DevRoleSwitcher() {
   };
 
   return (
-    <div className="fixed bottom-20 md:bottom-4 left-3 z-40">
+    <div className="fixed bottom-above-nav md:bottom-4 left-3 z-30">
       <div className="bg-ink-900/95 text-white rounded-2xl shadow-soft-lg border border-white/10 backdrop-blur-md overflow-hidden">
         {expanded && (
           <div className="p-3 border-b border-white/10 space-y-2.5 w-60">

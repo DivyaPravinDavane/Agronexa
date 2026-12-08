@@ -56,8 +56,8 @@ export function QuantityStepper({
   max?: number;
   size?: 'sm' | 'md';
 }) {
-  const h = size === 'sm' ? 'h-8' : 'h-10';
-  const w = size === 'sm' ? 'w-8' : 'w-10';
+  const h = size === 'sm' ? 'h-10' : 'h-11';
+  const w = size === 'sm' ? 'w-10' : 'w-11';
   return (
     <div className="inline-flex items-center rounded-xl border border-border bg-white overflow-hidden">
       <button

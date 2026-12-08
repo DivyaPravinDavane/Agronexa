@@ -35,10 +35,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'w-full h-11 rounded-xl border bg-white px-3.5 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 disabled:bg-canvas disabled:text-ink-400',
+              'w-full h-12 sm:h-11 rounded-xl border bg-white px-3.5 text-base sm:text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 disabled:bg-canvas disabled:text-ink-400',
               error ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-border',
-              leftAddon && 'pl-10',
-              rightAddon && 'pr-10',
+              leftAddon && 'pl-11',
+              rightAddon && 'pr-11',
               className
             )}
             {...props}
@@ -214,7 +214,7 @@ export function RadioCard({
       aria-checked={selected}
       onClick={onSelect}
       className={cn(
-        'w-full flex items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all',
+        'w-full min-h-[56px] flex items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all active:scale-[0.99]',
         selected
           ? 'border-primary-600 bg-primary-50/50 ring-1 ring-primary-500/30'
           : 'border-border bg-white hover:border-primary-200',

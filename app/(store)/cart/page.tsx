@@ -525,9 +525,9 @@ export default function CartCheckoutPage() {
         )}
       </div>
 
-      {/* Mobile Sticky Bottom Checkout Bar */}
+      {/* Mobile Sticky Bottom Checkout Bar (above BottomTabBar) */}
       {items.length > 0 && (
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border px-4 py-3 flex items-center justify-between gap-3">
+        <div className="md:hidden fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border px-4 py-3 shadow-[0_-4px_16px_rgba(17,24,39,0.06)] flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-medium text-ink-400">Total Amount</p>
             <p className="text-lg font-extrabold text-primary-800">
@@ -536,11 +536,12 @@ export default function CartCheckoutPage() {
           </div>
           <Button
             size="md"
+            className="h-12 flex-1 max-w-[210px]"
             loading={checkoutMutation.isPending}
             onClick={handleCheckout}
             rightIcon={<ArrowRight className="w-4 h-4" />}
           >
-            Checkout
+            Proceed to Checkout
           </Button>
         </div>
       )}

@@ -6,16 +6,18 @@ import { cn } from '@/lib/utils';
 export function AgriNexxaLogo({
   variant = 'light',
   className,
+  hideWordmarkBelow340 = false,
 }: {
   variant?: 'light' | 'dark';
   className?: string;
+  hideWordmarkBelow340?: boolean;
 }) {
   const isDark = variant === 'dark';
   return (
-    <span className={cn('inline-flex items-center gap-2.5 select-none', className)}>
+    <span className={cn('inline-flex items-center gap-2 select-none', className)}>
       <svg
-        width="34"
-        height="34"
+        width="32"
+        height="32"
         viewBox="0 0 40 40"
         fill="none"
         aria-hidden="true"
@@ -38,8 +40,9 @@ export function AgriNexxaLogo({
       </svg>
       <span
         className={cn(
-          'text-[21px] font-extrabold tracking-tight leading-none',
-          isDark ? 'text-white' : 'text-primary-800'
+          'text-[19px] sm:text-[21px] font-extrabold tracking-tight leading-none',
+          isDark ? 'text-white' : 'text-primary-800',
+          hideWordmarkBelow340 && 'hidden min-[340px]:inline'
         )}
       >
         Agronexa

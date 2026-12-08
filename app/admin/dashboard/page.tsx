@@ -112,19 +112,20 @@ export default function AdminDashboardPage() {
           </Link>
         </div>
 
-        {/* StatCards Row */}
+        {/* StatCards Row (2-col on mobile!) */}
         {isLoading || !data ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             {[...Array(5)].map((_, i) => (
               <Skeleton key={i} className="h-24 rounded-2xl" />
             ))}
           </div>
         ) : (
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <StaggerContainer className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             <StaggerItem>
               <StatCard
                 label="Total Agents"
                 value={data.stats.totalAgents}
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
                 icon={<Users className="w-5 h-5" />}
               />
             </StaggerItem>
@@ -132,56 +133,60 @@ export default function AdminDashboardPage() {
               <StatCard
                 label="Total Orders"
                 value={data.stats.totalOrders}
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
                 icon={<ShoppingBag className="w-5 h-5" />}
               />
             </StaggerItem>
             <StaggerItem>
               <StatCard
-                label="Total Earnings"
+                label="Total Revenue"
                 value={data.stats.totalEarnings}
                 currency
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
                 icon={<IndianRupee className="w-5 h-5" />}
               />
             </StaggerItem>
             <StaggerItem>
               <StatCard
-                label="Commission Payable"
+                label="Payable"
                 value={data.stats.commissionPayable}
                 currency
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
                 icon={<Wallet className="w-5 h-5" />}
               />
             </StaggerItem>
-            <StaggerItem>
+            <StaggerItem className="col-span-2 lg:col-span-1">
               <StatCard
                 label="Pending Withdrawals"
                 value={data.stats.pendingWithdrawalsAmount}
                 currency
                 tone="orange"
                 sublabel={`${data.stats.pendingWithdrawalsCount} requests`}
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
                 icon={<Clock className="w-5 h-5" />}
               />
             </StaggerItem>
           </StaggerContainer>
         )}
 
-        {/* Quick Actions 6 Tiles (matches screenshot) */}
+        {/* Quick Actions (2-column grid of >=56px tiles on mobile) */}
         <section className="space-y-3">
           <h2 className="text-base sm:text-lg font-bold text-ink-900">
             Quick Actions
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {QUICK_ACTIONS.map((item) => {
               const Icon = item.icon;
               return (
                 <ScaleOnHover key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex flex-col items-center justify-center text-center gap-2.5 rounded-2xl bg-white border border-border p-4 shadow-soft hover:border-primary-300 hover:shadow-soft-lg transition-all h-full"
+                    className="min-h-[60px] flex sm:flex-col items-center sm:justify-center text-left sm:text-center gap-3 sm:gap-2.5 rounded-2xl bg-white border border-border px-3.5 py-3 sm:p-4 shadow-soft hover:border-primary-300 transition-all h-full active:scale-95"
                   >
-                    <span className="w-11 h-11 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center">
+                    <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="text-xs sm:text-sm font-bold text-ink-900">
+                    <span className="text-xs sm:text-sm font-bold text-ink-900 leading-tight">
                       {item.label}
                     </span>
                   </Link>

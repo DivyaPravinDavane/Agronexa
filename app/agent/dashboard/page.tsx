@@ -102,21 +102,22 @@ export default function AgentDashboardPage() {
           </div>
         </div>
 
-        {/* Row of 4 StatCards */}
+        {/* Row of 4 StatCards (2x2 Grid on Mobile!) */}
         {isLoading || !summary ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
             {[...Array(4)].map((_, i) => (
               <Skeleton key={i} className="h-24 rounded-2xl" />
             ))}
           </div>
         ) : (
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <StaggerContainer className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
             <StaggerItem>
               <StatCard
                 label="Available Balance"
                 value={summary.availableBalance}
                 currency
-                icon={<Wallet className="w-6 h-6" />}
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
+                icon={<Wallet className="w-5 h-5 sm:w-6 sm:h-6" />}
               />
             </StaggerItem>
             <StaggerItem>
@@ -124,23 +125,26 @@ export default function AgentDashboardPage() {
                 label="Total Earnings"
                 value={summary.totalEarnings}
                 currency
-                icon={<Trophy className="w-6 h-6" />}
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
+                icon={<Trophy className="w-5 h-5 sm:w-6 sm:h-6" />}
               />
             </StaggerItem>
             <StaggerItem>
               <StatCard
                 label="Active Downlines"
                 value={summary.activeDownlines}
-                icon={<Users className="w-6 h-6" />}
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
+                icon={<Users className="w-5 h-5 sm:w-6 sm:h-6" />}
               />
             </StaggerItem>
             <StaggerItem>
               <StatCard
-                label="Pending Withdrawal"
+                label="Pending Payout"
                 value={summary.pendingWithdrawal}
                 currency
                 tone="orange"
-                icon={<Clock className="w-6 h-6" />}
+                className="!p-3.5 sm:!p-5 gap-2.5 sm:gap-4"
+                icon={<Clock className="w-5 h-5 sm:w-6 sm:h-6" />}
               />
             </StaggerItem>
           </StaggerContainer>
@@ -149,17 +153,17 @@ export default function AgentDashboardPage() {
         {/* Two-Column Row: Earnings Overview + Your Referral Network */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Left: Earnings Overview */}
-          <Card padding="lg" className="lg:col-span-7 flex flex-col justify-between">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <Card padding="md" className="sm:p-6 lg:col-span-7 flex flex-col justify-between min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center">
+                <span className="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center shrink-0">
                   <TrendingUp className="w-4 h-4" />
                 </span>
                 <h2 className="text-base sm:text-lg font-bold text-ink-900">
                   Your Earnings Overview
                 </h2>
               </div>
-              <div className="w-40">
+              <div className="w-full sm:w-40">
                 <Select
                   aria-label="Earnings timeframe"
                   value={range}
@@ -175,17 +179,17 @@ export default function AgentDashboardPage() {
             </div>
 
             {chartLoading ? (
-              <Skeleton className="h-[240px] rounded-xl" />
+              <Skeleton className="h-[200px] sm:h-[240px] rounded-xl" />
             ) : (
               <EarningsAreaChart data={chartData} />
             )}
           </Card>
 
-          {/* Right: Your Referral Network Mini Tree */}
-          <Card padding="lg" className="lg:col-span-5 flex flex-col">
+          {/* Right: Your Referral Network Mini Tree (horizontally scrollable inside card) */}
+          <Card padding="md" className="sm:p-6 lg:col-span-5 flex flex-col min-w-0">
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center">
+                <span className="w-8 h-8 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center shrink-0">
                   <Network className="w-4 h-4" />
                 </span>
                 <h2 className="text-base sm:text-lg font-bold text-ink-900">
@@ -194,24 +198,31 @@ export default function AgentDashboardPage() {
               </div>
               <Link
                 href="/agent/network"
-                className="text-xs font-bold text-primary-700 hover:underline"
+                className="text-xs font-bold text-primary-700 hover:underline shrink-0"
               >
                 Full Tree →
               </Link>
             </div>
-            <div className="flex-1 flex items-center justify-center">
-              <MiniReferralTree />
+            <div className="flex-1 overflow-x-auto hide-scrollbar py-1">
+              <div className="min-w-[290px] flex items-center justify-center">
+                <MiniReferralTree />
+              </div>
             </div>
+            <Link href="/agent/network" className="mt-4 lg:hidden">
+              <Button variant="soft" fullWidth size="sm">
+                View Full Network
+              </Button>
+            </Link>
           </Card>
         </div>
 
-        {/* Bottom Action Row: Share Your Store Link + Invite New Agents (matches Image 1) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Bottom Action Row: Share Your Store Link + Invite New Agents */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
           <Card padding="md" className="lg:col-span-7 flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-primary-100/80 text-primary-700 flex items-center justify-center shrink-0">
               <Link2 className="w-6 h-6" />
             </div>
-            <div className="flex-1 min-w-0 space-y-2">
+            <div className="flex-1 min-w-0 space-y-2.5">
               <div>
                 <h2 className="text-base font-bold text-ink-900">
                   Share Your Store Link
@@ -220,18 +231,19 @@ export default function AgentDashboardPage() {
                   Invite customers and agents
                 </p>
               </div>
-              <div className="flex flex-col sm:flex-row gap-2">
+              <div className="flex flex-col sm:flex-row gap-2.5">
                 <input
                   type="text"
                   readOnly
                   value={summary?.referralLink ?? 'https://agronexa.in/ref/divya'}
                   aria-label="Your referral store link"
-                  className="flex-1 h-11 rounded-xl border border-border bg-canvas px-3.5 text-sm font-medium text-ink-900 select-all"
+                  className="flex-1 h-12 sm:h-11 rounded-xl border border-border bg-canvas px-3.5 text-sm font-medium text-ink-900 select-all"
                 />
                 <CopyButton
                   text={summary?.referralLink ?? 'https://agronexa.in/ref/divya'}
                   label="Copy Link"
                   copiedLabel="Copied ✓"
+                  className="w-full sm:w-auto h-12 sm:h-11"
                 />
               </div>
             </div>
@@ -254,7 +266,7 @@ export default function AgentDashboardPage() {
             <Button
               onClick={() => setInviteOpen(true)}
               rightIcon={<ArrowRight className="w-4 h-4" />}
-              className="shrink-0"
+              className="w-full sm:w-auto h-12 sm:h-11 shrink-0"
             >
               Invite Now
             </Button>

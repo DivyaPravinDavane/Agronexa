@@ -71,30 +71,30 @@ export function StatCard({
     <Card
       padding="md"
       hover
-      className={cn('flex items-center gap-4 min-w-0', className)}
+      className={cn('flex items-center gap-3 sm:gap-4 min-w-0', className)}
     >
       <div
         className={cn(
-          'w-12 h-12 rounded-full flex items-center justify-center shrink-0',
+          'w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shrink-0',
           toneStyles[tone].iconBg
         )}
       >
         {icon}
       </div>
-      <div className="min-w-0">
-        <p className="text-xs sm:text-sm font-medium text-ink-600 truncate">
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] sm:text-sm font-medium text-ink-600 truncate">
           {label}
         </p>
         <p
           className={cn(
-            'text-xl sm:text-2xl font-bold tracking-tight mt-0.5 tabular-nums',
+            'text-lg sm:text-2xl font-bold tracking-tight mt-0.5 tabular-nums truncate',
             toneStyles[tone].valueText
           )}
         >
           <CountUp value={value} currency={currency} />
         </p>
         {sublabel && (
-          <p className="text-xs text-ink-400 mt-0.5 truncate">{sublabel}</p>
+          <p className="text-[11px] text-ink-400 mt-0.5 truncate">{sublabel}</p>
         )}
       </div>
     </Card>

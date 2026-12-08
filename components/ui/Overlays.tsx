@@ -104,15 +104,19 @@ export function BottomSheet({
   open,
   onClose,
   title,
+  footer,
   children,
   className,
 }: {
   open: boolean;
   onClose: () => void;
   title?: React.ReactNode;
+  footer?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -120,6 +124,7 @@ export function BottomSheet({
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
+    sheetRef.current?.focus();
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
@@ -139,34 +144,42 @@ export function BottomSheet({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink-900/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-ink-900/50 backdrop-blur-[2px]"
           />
           <SheetMotion
             onClose={onClose}
             className={cn(
-              'relative z-10 w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl border border-border shadow-soft-lg max-h-[88vh] flex flex-col overflow-hidden',
+              'relative z-10 w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl border border-border shadow-soft-lg max-h-[88dvh] flex flex-col overflow-hidden',
               className
             )}
           >
-            <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
-              <span className="w-10 h-1.5 rounded-full bg-gray-300" />
-            </div>
-            {title && (
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
-                <h2 className="text-base sm:text-lg font-bold text-ink-900">
-                  {title}
-                </h2>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close"
-                  className="p-1.5 rounded-lg text-ink-400 hover:bg-primary-50 hover:text-ink-900"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+            <div ref={sheetRef} tabIndex={-1} className="outline-none flex flex-col max-h-[88dvh]">
+              <div className="flex justify-center pt-3 pb-1 sm:hidden shrink-0">
+                <span className="w-11 h-1.5 rounded-full bg-gray-300" />
               </div>
-            )}
-            <div className="p-5 overflow-y-auto">{children}</div>
+              {title && (
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-border shrink-0">
+                  <h2 className="text-base sm:text-lg font-bold text-ink-900">
+                    {title}
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close"
+                    className="w-11 h-11 -mr-2 rounded-xl flex items-center justify-center text-ink-400 hover:bg-primary-50 hover:text-ink-900 active:scale-95"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              )}
+              <div className="p-5 overflow-y-auto flex-1">{children}</div>
+              {footer && (
+                <div className="px-5 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] border-t border-border bg-white shrink-0">
+                  {footer}
+                </div>
+              )}
+              {!footer && <div className="pb-safe shrink-0" />}
+            </div>
           </SheetMotion>
         </div>
       )}
@@ -189,13 +202,31 @@ export function Drawer({
   children: React.ReactNode;
   className?: string;
 }) {
+  const drawerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
+    drawerRef.current?.focus();
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
@@ -220,26 +251,28 @@ export function Drawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink-900/40 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-ink-900/50 backdrop-blur-[2px]"
           />
           <motion.div
+            ref={drawerRef}
+            tabIndex={-1}
             initial={{ x: initialX }}
             animate={{ x: 0 }}
             exit={{ x: initialX }}
             transition={{ type: 'spring', stiffness: 360, damping: 34 }}
             className={cn(
-              'relative z-10 w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-border',
+              'relative z-10 w-[85vw] max-w-sm bg-white h-dvh shadow-2xl flex flex-col border-border outline-none pt-safe pb-safe',
               side === 'right' ? 'border-l' : 'border-r',
               className
             )}
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-border">
-              <h2 className="text-lg font-bold text-ink-900">{title}</h2>
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-border shrink-0">
+              <div className="text-lg font-bold text-ink-900">{title}</div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="p-1.5 rounded-lg text-ink-400 hover:bg-primary-50 hover:text-ink-900"
+                className="w-11 h-11 -mr-2 rounded-xl flex items-center justify-center text-ink-400 hover:bg-primary-50 hover:text-ink-900 active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
