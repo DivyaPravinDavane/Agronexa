@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <rect width="600" height="480" fill="#F5FAF2"/>
+  <circle cx="250" cy="255" r="82" fill="#DC2626"/>
+  <circle cx="355" cy="275" r="76" fill="#EF4444"/>
+  <circle cx="232" cy="228" r="18" fill="#FFFFFF" opacity="0.25"/>
+  <path d="M250 175 L235 152 M250 175 L268 152 M250 175 L250 144" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M355 202 L342 182 M355 202 L372 182" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>
+  <rect x="195" y="380" width="210" height="38" rx="19" fill="#1B7A38"/>
+  <text x="300" y="405" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="15" fill="#FFFFFF">TOMATO F1 • 2500 SEEDS</text>
+</svg>

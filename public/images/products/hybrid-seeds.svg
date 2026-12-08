@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <defs>
+    <linearGradient id="hsbg" x1="0" y1="0" x2="600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F9EC"/>
+      <stop offset="100%" stop-color="#D4EBC8"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="150" y1="220" x2="450" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A16B3E"/>
+      <stop offset="100%" stop-color="#6B4120"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#hsbg)"/>
+  <!-- Foliage background -->
+  <path d="M40 160 C110 80 220 90 250 180 C160 210 80 210 40 160 Z" fill="#8FCE9C" opacity="0.5"/>
+  <path d="M560 150 C480 80 380 95 360 185 C445 215 520 205 560 150 Z" fill="#55B36A" opacity="0.45"/>
+  <!-- Seed mound -->
+  <ellipse cx="300" cy="242" rx="132" ry="62" fill="#E9C46A"/>
+  <ellipse cx="265" cy="225" rx="14" ry="9" fill="#F4D58D" transform="rotate(-18 265 225)"/>
+  <ellipse cx="315" cy="212" rx="15" ry="9" fill="#D9A84E" transform="rotate(14 315 212)"/>
+  <ellipse cx="352" cy="232" rx="14" ry="9" fill="#F4D58D" transform="rotate(-10 352 232)"/>
+  <ellipse cx="235" cy="245" rx="14" ry="9" fill="#D4A045" transform="rotate(20 235 245)"/>
+  <ellipse cx="290" cy="238" rx="15" ry="9" fill="#F8E2A8"/>
+  <ellipse cx="330" cy="248" rx="14" ry="9" fill="#CFA049" transform="rotate(-15 330 248)"/>
+  <ellipse cx="270" cy="256" rx="13" ry="8" fill="#E3B65B"/>
+  <!-- Wooden Bowl -->
+  <path d="M150 245 Q160 375 300 375 Q440 375 450 245 Z" fill="url(#bowl)"/>
+  <ellipse cx="300" cy="245" rx="150" ry="26" fill="none" stroke="#85532B" stroke-width="8"/>
+  <rect x="200" y="395" width="200" height="36" rx="18" fill="#1B7A38"/>
+  <text x="300" y="418" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">F1 HYBRID SEEDS • 94%</text>
+</svg>

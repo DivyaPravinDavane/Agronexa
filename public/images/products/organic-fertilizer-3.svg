@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <rect width="600" height="480" fill="#EEF8EF"/>
+  <path d="M0 340 Q300 290 600 340 L600 480 L0 480 Z" fill="#4E3119"/>
+  <ellipse cx="300" cy="355" rx="180" ry="48" fill="#3B2412"/>
+  <circle cx="245" cy="340" r="12" fill="#6E4726"/>
+  <circle cx="285" cy="328" r="14" fill="#5D3B1E"/>
+  <circle cx="330" cy="336" r="13" fill="#6E4726"/>
+  <circle cx="360" cy="350" r="10" fill="#5D3B1E"/>
+  <rect x="210" y="95" width="180" height="170" rx="28" fill="#FFFFFF" stroke="#BCE3C3" stroke-width="3"/>
+  <circle cx="300" cy="160" r="36" fill="#DDF1E0"/>
+  <path d="M286 164 L296 174 L316 148" stroke="#1B7A38" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="18" fill="#0F4A24">NPOP CERTIFIED</text>
+  <text x="300" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#4B5563">Rich Organic Carbon 18.5%</text>
+</svg>

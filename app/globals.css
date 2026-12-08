@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F6FAF6;
+    color: #111827;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  *:focus-visible {
+    outline: 2px solid #2E9E4F;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg, #EBF5EC 25%, #F5FBF6 50%, #EBF5EC 75%);
+    background-size: 200% 100%;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, #EDF8EE 0%, #F7FCF8 48%, #E1F3E4 100%);
+  }
+
+  .promo-hills-bg {
+    background: linear-gradient(180deg, #EBF7EC 0%, #D9F0DC 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <rect width="600" height="480" fill="#EEF8F0"/>
+  <rect x="180" y="88" width="240" height="310" rx="28" fill="#FFFFFF" stroke="#2E9E4F" stroke-width="4"/>
+  <path d="M180 116 Q180 88 208 88 L392 88 Q420 88 420 116 L420 175 L180 175 Z" fill="#1B7A38"/>
+  <text x="300" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">TRICHODERMA</text>
+  <path d="M300 205 L350 226 L342 286 L300 315 L258 286 L250 226 Z" fill="#DDF1E0" stroke="#1F8A3E" stroke-width="4"/>
+  <path d="M284 260 L296 272 L320 242" stroke="#1B7A38" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="15" fill="#166330">BIO-FUNGICIDE • 1 KG</text>
+</svg>

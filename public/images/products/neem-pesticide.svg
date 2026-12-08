@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <rect width="600" height="480" fill="#ECF8ED"/>
+  <circle cx="300" cy="240" r="165" fill="#DDF1E0"/>
+  <rect x="225" y="128" width="150" height="260" rx="28" fill="#166330"/>
+  <rect x="262" y="84" width="76" height="48" rx="10" fill="#F59E0B"/>
+  <rect x="242" y="182" width="116" height="145" rx="14" fill="#FFFFFF"/>
+  <path d="M300 202 C276 218 276 244 300 256 C324 244 324 218 300 202 Z" fill="#2E9E4F"/>
+  <text x="300" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#0F4A24">NEEM OIL</text>
+  <text x="300" y="308" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#1F8A3E">1500 PPM • 1L</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <rect width="600" height="480" fill="#F2F8EE"/>
+  <path d="M185 95 L415 95 L435 395 L165 395 Z" fill="#4A321F" rx="20"/>
+  <rect x="210" y="150" width="180" height="160" rx="18" fill="#F0F9F1"/>
+  <text x="300" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="22" fill="#0F4A24">VERMI</text>
+  <text x="300" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="22" fill="#1F8A3E">COMPOST</text>
+  <text x="300" y="280" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="14" fill="#4B5563">10 KG GOLD MANURE</text>
+</svg>

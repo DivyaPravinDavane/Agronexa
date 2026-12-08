@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <rect width="600" height="480" fill="#F0F9F1"/>
+  <rect x="190" y="110" width="190" height="260" rx="38" fill="#2E9E4F"/>
+  <rect x="248" y="78" width="74" height="38" rx="12" fill="#111827"/>
+  <rect x="218" y="168" width="134" height="104" rx="16" fill="#FFFFFF" opacity="0.92"/>
+  <text x="285" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="22" fill="#0F4A24">16L</text>
+  <text x="285" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#1F8A3E">12V BATTERY</text>
+  <path d="M380 280 C435 280 445 180 465 110" stroke="#374151" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="472" cy="96" r="12" fill="#F59E0B"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <defs>
+    <linearGradient id="pgbg" x1="0" y1="0" x2="600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFFAF0"/>
+      <stop offset="100%" stop-color="#CDE8CF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#pgbg)"/>
+  <ellipse cx="300" cy="395" rx="200" ry="28" fill="#1B7A38" opacity="0.14"/>
+  <!-- Left Tonic Bottle -->
+  <rect x="128" y="185" width="96" height="190" rx="20" fill="#1B7A38"/>
+  <rect x="154" y="145" width="44" height="42" rx="8" fill="#0F4A24"/>
+  <rect x="142" y="232" width="68" height="82" rx="10" fill="#FFFFFF"/>
+  <text x="176" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="#1B7A38">GROW</text>
+  <text x="176" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#4B5563">TONIC</text>
+  <!-- Center Potted Sprout -->
+  <path d="M242 290 L358 290 L342 390 L258 390 Z" fill="#C26D3A"/>
+  <rect x="234" y="274" width="132" height="22" rx="8" fill="#D47E49"/>
+  <path d="M300 274 Q298 200 300 150" stroke="#1F8A3E" stroke-width="8" stroke-linecap="round"/>
+  <path d="M300 190 C235 182 222 122 272 108 C298 128 302 164 300 190 Z" fill="#2E9E4F"/>
+  <path d="M300 185 C366 176 382 118 330 104 C302 126 298 162 300 185 Z" fill="#1B7A38"/>
+  <!-- Right Pouch -->
+  <rect x="382" y="205" width="102" height="170" rx="16" fill="#FFFFFF" stroke="#2E9E4F" stroke-width="3"/>
+  <rect x="382" y="205" width="102" height="44" rx="14" fill="#2E9E4F"/>
+  <text x="433" y="233" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">HUMIC</text>
+  <text x="433" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="15" fill="#166330">3-IN-1</text>
+  <text x="433" y="322" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#4B5563">Root Booster</text>
+</svg>
